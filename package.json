@@ -1,0 +1,14 @@
+{
+  "name": "fifa-bracket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "World Cup 2026 knockout bracket pool — pick every match from the Round of 32 to the Final",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test/smoke.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
