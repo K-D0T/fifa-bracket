@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Cup 2026 Bracket</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>&#127942;</text></svg>">
+</head>
+<body>
+
+<header id="topbar" class="hidden">
+  <div class="brand">🏆 <span id="poolTitle">World Cup 2026 Bracket</span></div>
+  <nav>
+    <button data-view="bracket" class="navbtn active">My Bracket</button>
+    <button data-view="leaderboard" class="navbtn">Leaderboard</button>
+    <button data-view="admin" class="navbtn hidden" id="adminNavBtn">Commissioner</button>
+  </nav>
+  <div class="userbox">
+    <span id="whoami"></span>
+    <button id="logoutBtn" class="ghost">Log out</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ====================== Login / Register ====================== -->
+  <section id="view-auth" class="view hidden">
+    <div class="authcard">
+      <h1>🏆 World Cup 2026 Bracket</h1>
+      <p class="muted">Pick every knockout match from the Round of 32 to the Final.</p>
+
+      <div class="tabs">
+        <button id="tabLogin" class="tab active">Log in</button>
+        <button id="tabRegister" class="tab">Create account</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="primary">Log in</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Display name <input name="displayName" placeholder="Shown on the leaderboard"></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="6"></label>
+        <label>Invite code <input name="inviteCode" placeholder="Ask the commissioner"></label>
+        <p class="muted small">The first account created becomes the commissioner and doesn't need a code.</p>
+        <button type="submit" class="primary">Create account</button>
+      </form>
+
+      <p id="authError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- ========================== Bracket =========================== -->
+  <section id="view-bracket" class="view hidden">
+    <div class="bracket-header">
+      <h2 id="bracketTitle">My Bracket</h2>
+      <div id="bracketStatus"></div>
+    </div>
+    <p id="bracketNotice" class="notice hidden"></p>
+    <div id="bracketRoot" class="bracket-scroll"></div>
+  </section>
+
+  <!-- ========================= Leaderboard ========================= -->
+  <section id="view-leaderboard" class="view hidden">
+    <h2>Leaderboard</h2>
+    <p class="muted" id="leaderboardNote"></p>
+    <table class="ltable">
+      <thead><tr><th>#</th><th>Player</th><th>Champion pick</th><th>Points</th><th>Max possible</th></tr></thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+    <div class="points-key" id="pointsKey"></div>
+  </section>
+
+  <!-- ========================= Commissioner ======================== -->
+  <section id="view-admin" class="view hidden">
+    <h2>Commissioner</h2>
+
+    <div class="admincard">
+      <h3>Invite code</h3>
+      <p>Share this with Josh, Caitlin &amp; co. so they can register: <code id="inviteCode"></code></p>
+    </div>
+
+    <div class="admincard">
+      <h3>Lock picks</h3>
+      <p class="muted">Lock everyone's brackets when the Round of 32 kicks off. Locking also reveals all brackets to all players.</p>
+      <button id="lockBtn" class="primary"></button>
+    </div>
+
+    <div class="admincard">
+      <h3>Round of 32 teams</h3>
+      <p class="muted">After the group stage, enter the 16 knockout matchups in bracket order (match 1 winner plays match 2 winner, and so on).</p>
+      <div id="teamsForm" class="teams-grid"></div>
+      <button id="saveTeamsBtn" class="primary">Save teams</button>
+      <span id="teamsStatus" class="muted"></span>
+    </div>
+
+    <div class="admincard">
+      <h3>Enter results</h3>
+      <p class="muted">Click the winner of each finished match. Click the current winner again to undo. Scores update for everyone immediately.</p>
+      <div id="resultsRoot" class="bracket-scroll"></div>
+      <span id="resultsStatus" class="muted"></span>
+    </div>
+  </section>
+
+</main>
+
+<script src="/bracket.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

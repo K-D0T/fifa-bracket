@@ -1,0 +1,228 @@
+:root {
+  --bg: #0d1a12;
+  --panel: #14241a;
+  --panel2: #1a2f22;
+  --line: #2b4a36;
+  --text: #e8f3ec;
+  --muted: #8fae9c;
+  --accent: #ffc52f;
+  --green: #34c46c;
+  --red: #e25555;
+  --blue: #4aa3ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error { color: var(--red); min-height: 1.2em; }
+code {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 1.05em;
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------- top bar */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { font-weight: 700; font-size: 1.05rem; }
+#topbar nav { display: flex; gap: 0.4rem; flex: 1; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 0.45rem 0.9rem;
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #2a2105; font-weight: 600; }
+button.primary:hover { filter: brightness(1.08); }
+button.ghost { background: transparent; }
+.navbtn.active { border-color: var(--accent); color: var(--accent); }
+
+.userbox { display: flex; align-items: center; gap: 0.6rem; }
+
+main { padding: 1rem; max-width: 1500px; margin: 0 auto; }
+.view > h2 { margin-top: 0.4rem; }
+
+/* ---------------------------------------------------------------- auth */
+#view-auth { display: flex; justify-content: center; padding-top: 8vh; }
+.authcard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem;
+  width: min(420px, 94vw);
+}
+.authcard h1 { margin: 0 0 0.3rem; font-size: 1.5rem; }
+.tabs { display: flex; gap: 0.4rem; margin: 1.2rem 0 1rem; }
+.tab { flex: 1; }
+.tab.active { border-color: var(--accent); color: var(--accent); }
+.authcard form { display: flex; flex-direction: column; gap: 0.8rem; }
+.authcard label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; color: var(--muted); }
+.authcard input {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+.authcard input:focus { outline: none; border-color: var(--accent); }
+
+/* -------------------------------------------------------------- bracket */
+.bracket-header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+#bracketStatus { color: var(--muted); font-size: 0.9rem; }
+.notice {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+}
+
+.bracket-scroll { overflow-x: auto; padding-bottom: 1rem; }
+
+.bracket {
+  display: flex;
+  gap: 14px;
+  min-width: 1380px;
+  align-items: stretch;
+}
+.round-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 8px;
+  flex: 1;
+  min-width: 140px;
+}
+.round-label {
+  text-align: center;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.center-col { justify-content: center; gap: 22px; min-width: 170px; }
+
+.match {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.match .mlabel {
+  font-size: 0.62rem;
+  color: var(--muted);
+  padding: 2px 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.teamrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+  min-height: 28px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.teamrow:first-of-type { border-top: none; }
+.teamrow.tbd { color: var(--muted); font-style: italic; }
+.teamrow.clickable { cursor: pointer; }
+.teamrow.clickable:hover { background: var(--panel2); }
+.teamrow.picked { background: #243d2e; font-weight: 600; }
+.teamrow.picked::after { content: "✓"; color: var(--accent); }
+.teamrow.correct { background: #1d3a28; }
+.teamrow.correct::after { content: "✓"; color: var(--green); }
+.teamrow.wrong { background: #3a1d1d; text-decoration: line-through; }
+.teamrow.wrong::after { content: "✗"; color: var(--red); }
+.teamrow.actual-winner { box-shadow: inset 3px 0 0 var(--green); }
+
+.champion-box {
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  text-align: center;
+  padding: 0.7rem 0.5rem;
+}
+.champion-box .clabel {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.champion-box .cname { font-weight: 700; font-size: 1.05rem; margin-top: 4px; min-height: 1.3em; }
+
+/* ----------------------------------------------------------- leaderboard */
+.ltable { border-collapse: collapse; width: 100%; max-width: 760px; }
+.ltable th, .ltable td {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.ltable th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.ltable tr.me td { background: var(--panel2); }
+.ltable .viewlink { color: var(--blue); background: none; border: none; padding: 0; text-decoration: underline; }
+.points-key { margin-top: 1rem; color: var(--muted); font-size: 0.85rem; }
+
+/* ----------------------------------------------------------------- admin */
+.admincard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+.admincard h3 { margin-top: 0; }
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.5rem 1.2rem;
+  margin-bottom: 0.8rem;
+}
+.teams-grid .matchrow { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.teams-grid .matchrow span.mn { color: var(--muted); width: 3.2em; flex-shrink: 0; }
+.teams-grid input {
+  font: inherit;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (max-width: 700px) {
+  #topbar nav { order: 3; width: 100%; }
+}
